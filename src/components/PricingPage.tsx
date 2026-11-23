@@ -30,6 +30,7 @@ import {
 } from 'lucide-react';
 import { PublicHeader } from './common/PublicHeader';
 import { PublicFooter } from './common/PublicFooter';
+import { SEO } from './common/SEO';
 import { LoginPage } from './LoginPage';
 import ApiServices, { getStoredTokens } from '../services/ApiServices';
 
@@ -107,6 +108,12 @@ export const PricingPage: React.FC = () => {
 
   return (
     <div className="min-h-screen bg-stone-50 text-stone-900 overflow-x-clip flex flex-col justify-between">
+      <SEO
+        title="Affordable Board Prep Pricing | 2027 Model Question Papers - EduJunction"
+        description="Start free or get authentic 2027 Board Model Question Papers at ₹300 with step-by-step AI grading, mistake analysis, and parent diagnostic PDF reports."
+        keywords="board model question paper 2027 price, buy CBSE model question papers online, ICSE class 10 model question paper 2027, CBSE 2027 mock test subscription, affordable board exam practice papers, download solved model paper PDF, class 10 board test series price"
+        canonicalUrl="https://edujunction.co.in/pricing"
+      />
       {/* Header */}
       <PublicHeader onOpenAuth={openAuth} />
 
@@ -122,7 +129,6 @@ export const PricingPage: React.FC = () => {
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center w-full">
             {/* Pill Badge */}
             <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-100/90 border border-amber-300/80 text-amber-950 text-[10px] sm:text-[11px] font-black mb-2.5 sm:mb-3 shadow-2xs">
-              <Sparkles className="w-3.5 h-3.5 text-amber-600 fill-amber-500 animate-pulse" />
               <span>Transparent &amp; Accessible Board Prep Pricing</span>
             </div>
 
@@ -338,9 +344,8 @@ export const PricingPage: React.FC = () => {
                   >
                     <span>{faq.q}</span>
                     <ChevronDown
-                      className={`w-4 h-4 text-stone-500 shrink-0 transition-transform duration-200 ${
-                        openFaqIndex === idx ? 'rotate-180 text-amber-600' : ''
-                      }`}
+                      className={`w-4 h-4 text-stone-500 shrink-0 transition-transform duration-200 ${openFaqIndex === idx ? 'rotate-180 text-amber-600' : ''
+                        }`}
                     />
                   </button>
                   {openFaqIndex === idx && (

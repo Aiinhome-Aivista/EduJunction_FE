@@ -26,6 +26,7 @@ import {
 import ApiServices from '../services/ApiServices';
 import { PublicHeader } from './common/PublicHeader';
 import { PublicFooter } from './common/PublicFooter';
+import { SEO } from './common/SEO';
 
 interface QuestionItem {
   id: number;
@@ -396,6 +397,12 @@ export const QuickTestPage: React.FC = () => {
 
   return (
     <div className="quick-test-page min-h-screen bg-[#FFFDF8] font-sans text-stone-900 flex flex-col selection:bg-amber-200">
+      <SEO
+        title="Free 5-Min Diagnostic Assessment Test | No Login Required - EduJunction"
+        description="Take a 5-minute free diagnostic practice test online without login or credit card. Get instant score, weakness analysis, and free PDF report."
+        keywords="free 5 minute online practice test, free diagnostic mock test online, instant online quiz for CBSE ICSE, free school assessment test with report, class 10 quick test online free, no login mock test for students"
+        canonicalUrl="https://edujunction.co.in/quick-test"
+      />
       <PublicHeader />
 
       <div className="border-b border-amber-200/70 bg-white/80">

@@ -1,4 +1,4 @@
-import React, { useEffect, useState, useCallback, useRef } from 'react';
+import React, { useEffect, useState, useCallback, useRef, lazy, Suspense } from 'react';
 import {
   ParentAccount,
   ChildAccount,
@@ -56,28 +56,31 @@ import {
 } from 'lucide-react';
 import { Routes, Route, useNavigate, useLocation } from 'react-router-dom';
 import { Sidebar, PageAccess } from './components/Sidebar';
-import { AIChatWidget } from './components/AIChatWidget2';
-import { ExamArena } from './components/ExamArena';
-import { KidsExamArena } from './components/KidsExamArena';
-import { DiagnosticReport } from './components/DiagnosticReport';
-import { ParentDashboard } from './components/ParentDashboard';
-import { StudentDashboard } from './components/StudentDashboard';
-import { ChildrenPage } from './components/ChildrenPage';
-import { ReportsPage } from './components/ReportsPage';
-import { SuperAdminPanel } from './components/SuperAdminPanel';
-import { BlogSection } from './components/BlogSection';
-import { AboutSection } from './components/AboutSection';
-import { LegalSection } from './components/LegalSection';
-import { AddChildModal } from './components/AddChildModal';
-import { AdaptiveLearningPath } from './components/AdaptiveLearningPath';
-import { GamificationHub } from './components/GamificationHub';
-import { ParentTeacherCommunication } from './components/ParentTeacherCommunication';
-import { FunZone } from './components/FunZone';
-import { LoginPage } from './components/LoginPage';
 import { LandingPage } from './components/LandingPage';
-import { PublicDossierView } from './components/PublicDossierView';
-import { ParentExamScheduler } from './components/ParentExamScheduler';
-import { SubscriptionPlans } from './components/SubscriptionPlans';
+
+// Lazy-load internal dashboard suites to keep initial landing bundle ultralight for mobile
+const NotFoundPage = lazy(() => import('./components/NotFoundPage').then(m => ({ default: m.NotFoundPage })));
+const AIChatWidget = lazy(() => import('./components/AIChatWidget2').then(m => ({ default: m.AIChatWidget })));
+const ExamArena = lazy(() => import('./components/ExamArena').then(m => ({ default: m.ExamArena })));
+const KidsExamArena = lazy(() => import('./components/KidsExamArena').then(m => ({ default: m.KidsExamArena })));
+const DiagnosticReport = lazy(() => import('./components/DiagnosticReport').then(m => ({ default: m.DiagnosticReport })));
+const ParentDashboard = lazy(() => import('./components/ParentDashboard').then(m => ({ default: m.ParentDashboard })));
+const StudentDashboard = lazy(() => import('./components/StudentDashboard').then(m => ({ default: m.StudentDashboard })));
+const ChildrenPage = lazy(() => import('./components/ChildrenPage').then(m => ({ default: m.ChildrenPage })));
+const ReportsPage = lazy(() => import('./components/ReportsPage').then(m => ({ default: m.ReportsPage })));
+const SuperAdminPanel = lazy(() => import('./components/SuperAdminPanel').then(m => ({ default: m.SuperAdminPanel })));
+const BlogSection = lazy(() => import('./components/BlogSection').then(m => ({ default: m.BlogSection })));
+const AboutSection = lazy(() => import('./components/AboutSection').then(m => ({ default: m.AboutSection })));
+const LegalSection = lazy(() => import('./components/LegalSection').then(m => ({ default: m.LegalSection })));
+const AddChildModal = lazy(() => import('./components/AddChildModal').then(m => ({ default: m.AddChildModal })));
+const AdaptiveLearningPath = lazy(() => import('./components/AdaptiveLearningPath').then(m => ({ default: m.AdaptiveLearningPath })));
+const GamificationHub = lazy(() => import('./components/GamificationHub').then(m => ({ default: m.GamificationHub })));
+const ParentTeacherCommunication = lazy(() => import('./components/ParentTeacherCommunication').then(m => ({ default: m.ParentTeacherCommunication })));
+const FunZone = lazy(() => import('./components/FunZone').then(m => ({ default: m.FunZone })));
+const LoginPage = lazy(() => import('./components/LoginPage').then(m => ({ default: m.LoginPage })));
+const PublicDossierView = lazy(() => import('./components/PublicDossierView').then(m => ({ default: m.PublicDossierView })));
+const ParentExamScheduler = lazy(() => import('./components/ParentExamScheduler').then(m => ({ default: m.ParentExamScheduler })));
+const SubscriptionPlans = lazy(() => import('./components/SubscriptionPlans').then(m => ({ default: m.SubscriptionPlans })));
 import { AppNotification } from './types/api';
 import { calculateStudentMetrics } from './utils/metricsEngine';
 import ApiServices, {
@@ -945,13 +948,15 @@ export default function App() {
   // ------------------------------------------------------------
   if (publicDossierToken) {
     return (
-      <PublicDossierView
-        shareToken={publicDossierToken}
-        onExit={() => {
-          window.history.pushState({}, '', '/');
-          setPublicDossierToken(null);
-        }}
-      />
+      <Suspense fallback={<div className="min-h-screen bg-stone-50 flex items-center justify-center"><div className="w-9 h-9 border-3 border-yellow-400 border-t-transparent rounded-full animate-spin" /></div>}>
+        <PublicDossierView
+          shareToken={publicDossierToken}
+          onExit={() => {
+            window.history.pushState({}, '', '/');
+            setPublicDossierToken(null);
+          }}
+        />
+      </Suspense>
     );
   }
 
@@ -961,6 +966,38 @@ export default function App() {
   // bootstrap the app shell.
   // ------------------------------------------------------------
   if (!authRole) {
+    const KNOWN_GUEST_PATHS = [
+      '',
+      'landing',
+      'home',
+      'features',
+      'free-mock-papers-2027',
+      'model-papers-2027',
+      'actions-demo',
+      'for-everyone',
+      'blog',
+      'pricing',
+      'quick-test',
+      'subscription',
+      'about',
+      'contact',
+      'privacy',
+      'terms',
+      'disclaimer',
+      'login',
+      'register',
+      'dashboard',
+    ];
+
+    const currentSegment = location.pathname.replace(/^\//, '').split('/')[0] || '';
+    if (currentSegment && !KNOWN_GUEST_PATHS.includes(currentSegment)) {
+      return (
+        <Suspense fallback={<div className="min-h-screen bg-stone-50 flex items-center justify-center"><div className="w-8 h-8 border-3 border-yellow-400 border-t-transparent rounded-full animate-spin" /></div>}>
+          <NotFoundPage />
+        </Suspense>
+      );
+    }
+
     return (
       <div className="relative w-full h-full min-h-screen overflow-x-hidden">
         {/* Main Landing Page */}
@@ -977,12 +1014,14 @@ export default function App() {
             }`}
         >
           {authModalMode && (
-            <LoginPage
-              onAuthenticated={handleAuthenticated}
-              initialMode={authModalMode}
-              initialPersona={authModalPersona}
-              onClose={() => setAuthModalMode(null)}
-            />
+            <Suspense fallback={<div className="flex h-full items-center justify-center"><div className="w-8 h-8 border-3 border-yellow-400 border-t-transparent rounded-full animate-spin" /></div>}>
+              <LoginPage
+                onAuthenticated={handleAuthenticated}
+                initialMode={authModalMode}
+                initialPersona={authModalPersona}
+                onClose={() => setAuthModalMode(null)}
+              />
+            </Suspense>
           )}
         </div>
 
@@ -1443,8 +1482,7 @@ export default function App() {
 
           {/* Scrollable Main Content Frame (High Density Theme) */}
           <div className="flex-1 overflow-y-auto bg-stone-50 px-4 sm:px-6 lg:px-8 pt-1 pb-6 print:p-0 print:m-0 print:bg-white print:w-full print:block print:overflow-visible">
-
-
+            <Suspense fallback={<div className="flex-1 flex items-center justify-center p-12 min-h-[300px]"><div className="w-8 h-8 border-3 border-yellow-400 border-t-transparent rounded-full animate-spin" /></div>}>
             {activeSubmissionReport ? (
               <DiagnosticReport
                 submission={activeSubmissionReport}
@@ -1655,26 +1693,31 @@ export default function App() {
                 {activeTab === 'legal' && <LegalSection />}
               </>
             )}
+            </Suspense>
           </div>
         </div>
       </main>
 
       {/* Add Child Sub-Account Modal */}
-      <AddChildModal
-        isOpen={showAddChildModal}
-        onClose={() => setShowAddChildModal(false)}
-        onAddChild={handleAddChild}
-        parentEmail={currentParentAccount?.email}
-      />
+      <Suspense fallback={null}>
+        <AddChildModal
+          isOpen={showAddChildModal}
+          onClose={() => setShowAddChildModal(false)}
+          onAddChild={handleAddChild}
+          parentEmail={currentParentAccount?.email}
+        />
+      </Suspense>
 
       {/* Floating Chat Widget - Hidden during live exams to prevent cheating */}
       {activeTab !== 'arena' && activeTab !== 'exam' && activeTab !== 'kids-arena' && (
-        <AIChatWidget
-          activeChild={activeChild}
-          childrenList={parentAccount?.children || []}
-          isStudent={isStudentSession || activePersona === 'child'}
-          role={isStudentSession || activePersona === 'child' ? 'student' : 'parent'}
-        />
+        <Suspense fallback={null}>
+          <AIChatWidget
+            activeChild={activeChild}
+            childrenList={parentAccount?.children || []}
+            isStudent={isStudentSession || activePersona === 'child'}
+            role={isStudentSession || activePersona === 'child' ? 'student' : 'parent'}
+          />
+        </Suspense>
       )}
     </div>
   );

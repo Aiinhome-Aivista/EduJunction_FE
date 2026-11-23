@@ -28,6 +28,7 @@ import {
 } from 'lucide-react';
 import { PublicHeader } from './common/PublicHeader';
 import { PublicFooter } from './common/PublicFooter';
+import { SEO } from './common/SEO';
 import { LoginPage } from './LoginPage';
 
 export const FeaturesPage: React.FC = () => {
@@ -80,6 +81,12 @@ export const FeaturesPage: React.FC = () => {
 
   return (
     <div className="min-h-screen bg-stone-50 text-stone-900 overflow-x-clip flex flex-col justify-between">
+      <SEO
+        title="Platform Features | Instant AI Evaluation & Diagnostic Radar - EduJunction"
+        description="Explore EduJunction features: 0.05s AI grading, diagnostic weak-spot radar, adaptive learning paths, and comprehensive parent performance analytics."
+        keywords="AI powered student assessment platform, instant test evaluation for board students, student weak spot analysis tool, adaptive learning path for CBSE ICSE, automated step by step exam grading, parent monitoring dashboard for student exams, board exam rubric marking AI"
+        canonicalUrl="https://edujunction.co.in/features"
+      />
       {/* Header */}
       <PublicHeader onOpenAuth={openAuth} />
 
@@ -97,7 +104,7 @@ export const FeaturesPage: React.FC = () => {
             <div className="max-w-4xl mx-auto mb-5 sm:mb-6">
               {/* Pill Badge */}
               <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-amber-100/90 border border-amber-300/80 text-amber-950 text-xs font-black mb-2.5 shadow-2xs">
-                <Sparkles className="w-4 h-4 text-amber-600 fill-amber-500 animate-pulse" />
+
                 <span>EduJunction Capabilities & Architecture</span>
               </div>
 
@@ -243,7 +250,6 @@ export const FeaturesPage: React.FC = () => {
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
             <div className="text-center max-w-3xl mx-auto mb-5 sm:mb-6">
               <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-amber-100 text-amber-900 text-xs font-black mb-3 sm:mb-3.5">
-                <Target className="w-3.5 h-3.5 text-amber-600" />
                 <span>Core Architectural Modules</span>
               </div>
               <h2

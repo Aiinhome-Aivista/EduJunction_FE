@@ -154,7 +154,7 @@ export const PublicHeader: React.FC<PublicHeaderProps> = ({ onOpenAuth }) => {
     <header className="sticky top-0 z-50 bg-white/90 backdrop-blur-xl border-b border-stone-200">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 min-h-[72px] flex items-center justify-between">
         {/* Logo */}
-        <Link to="/" onClick={(e) => handleNavClick('hero', e)} className="flex items-center gap-3">
+        <Link to="/" onClick={(e) => handleNavClick('hero', e)} aria-label="EduJunction Home" className="flex items-center gap-3">
           <div className="w-10 h-10 rounded-2xl bg-yellow-400 text-stone-900 flex items-center justify-center shadow-yellow-200">
             <GraduationCap className="w-5 h-5" />
           </div>
@@ -237,8 +237,14 @@ export const PublicHeader: React.FC<PublicHeaderProps> = ({ onOpenAuth }) => {
         </div>
 
         {/* Mobile toggle */}
-        <button onClick={() => setMob(v => !v)} className="lg:hidden p-2 rounded-xl hover:bg-stone-100">
-          {mob ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+        <button
+          type="button"
+          aria-label={mob ? "Close navigation menu" : "Open navigation menu"}
+          aria-expanded={mob}
+          onClick={() => setMob(v => !v)}
+          className="lg:hidden w-11 h-11 flex items-center justify-center rounded-xl hover:bg-stone-100 text-stone-800 transition-colors"
+        >
+          {mob ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
         </button>
       </div>
 
@@ -256,12 +262,12 @@ export const PublicHeader: React.FC<PublicHeaderProps> = ({ onOpenAuth }) => {
               key={sectionId as string}
               type="button"
               onClick={(e) => { setMob(false); handleNavClick(sectionId as string, e); }}
-              className={`block w-full text-left py-2.5 px-3 rounded-xl text-sm ${(!isBlogActive && isActive) ? "font-extrabold text-stone-950 bg-yellow-400 shadow-sm" : "font-semibold text-stone-700 hover:bg-stone-100 hover:text-stone-900"}`}
+              className={`block w-full text-left py-3 px-3 rounded-xl text-sm min-h-[44px] flex items-center ${(!isBlogActive && isActive) ? "font-extrabold text-stone-950 bg-yellow-400 shadow-sm" : "font-semibold text-stone-700 hover:bg-stone-100 hover:text-stone-900"}`}
             >
               {label as string}
             </button>
           ))}
-          <Link to="/blog" onClick={() => { setMob(false); window.scrollTo({ top: 0, left: 0, behavior: 'instant' }); }} className={isBlogActive ? "block py-2.5 px-3 rounded-xl text-sm font-extrabold text-stone-950 bg-yellow-400 shadow-sm" : "block py-2.5 px-3 rounded-xl text-sm font-semibold text-stone-700 hover:bg-stone-100 hover:text-stone-900"}>Blogs</Link>
+          <Link to="/blog" onClick={() => { setMob(false); window.scrollTo({ top: 0, left: 0, behavior: 'instant' }); }} className={`min-h-[44px] flex items-center ${isBlogActive ? "block py-3 px-3 rounded-xl text-sm font-extrabold text-stone-950 bg-yellow-400 shadow-sm" : "block py-3 px-3 rounded-xl text-sm font-semibold text-stone-700 hover:bg-stone-100 hover:text-stone-900"}`}>Blogs</Link>
           <div className="pt-3 border-t border-stone-100 flex gap-2">
             {isLoggedIn ? (
               <Link to="/dashboard" onClick={() => setMob(false)} className="flex-1 py-2.5 text-center rounded-xl bg-yellow-400 text-stone-900 font-bold text-sm">

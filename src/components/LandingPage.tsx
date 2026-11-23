@@ -3,6 +3,7 @@ import { createPortal } from "react-dom";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { PublicHeader } from "./common/PublicHeader";
 import { PublicFooter } from "./common/PublicFooter";
+import { SEO } from "./common/SEO";
 import {
   GraduationCap,
   Sparkles,
@@ -534,6 +535,12 @@ export const LandingPage: React.FC<LandingPageProps> = ({
         }
       `}</style>
       {/* FIXED NAVBAR (Only the header stays fixed if needed) */}
+      <SEO
+        title="EduJunction | Free CBSE, ICSE &amp; ISC Mock Tests &amp; Papers"
+        description="Practice free CBSE, ICSE &amp; ISC online mock tests, model question papers and exam prep with EduJunction. Instant AI evaluation and parent reports."
+        keywords="CBSE ICSE ISC mock tests online, free online mock tests for students, CBSE online mock test 2027, ICSE class 10 mock test with solutions, ISC class 12 practice test online, board exam preparation platform India, AI powered student diagnostic test, CBSE model question papers with answers"
+        canonicalUrl="https://edujunction.co.in/"
+      />
       <div className="fixed top-0 left-0 right-0 z-50 shadow-sm bg-white">
         <PublicHeader onOpenAuth={openAuth} />
       </div>
@@ -703,7 +710,8 @@ export const LandingPage: React.FC<LandingPageProps> = ({
                   50% { transform: translateY(-8px); }
                 }
                 .animate-float-hero {
-                  animation: float-animation 6s ease-in-out infinite;
+                  will-change: transform;
+                  animation: float-animation 6s ease-in-out infinite 0.15s;
                 }
                 @keyframes float-chip-1 {
                   0%, 100% { transform: translateY(0px); }
@@ -721,11 +729,19 @@ export const LandingPage: React.FC<LandingPageProps> = ({
                 }
               `}</style>
 
-              <img
-                src="/hero-duo-students-cutout.png"
-                alt="EduJunction Study Buddies"
-                className="w-auto h-auto max-h-[380px] sm:max-h-[440px] lg:max-h-[min(34rem,calc(100vh-230px))] xl:max-h-[min(36rem,calc(100vh-230px))] max-w-full object-contain animate-float-hero select-none relative z-10"
-              />
+              <picture>
+                <source srcSet="/hero-duo-students-cutout.webp" type="image/webp" />
+                <img
+                  src="/hero-duo-students-cutout.png"
+                  alt="EduJunction CBSE ICSE Board Preparation Students"
+                  width="520"
+                  height="440"
+                  fetchPriority="high"
+                  loading="eager"
+                  decoding="async"
+                  className="w-auto h-auto max-h-[380px] sm:max-h-[440px] lg:max-h-[min(34rem,calc(100vh-230px))] xl:max-h-[min(36rem,calc(100vh-230px))] max-w-full object-contain animate-float-hero select-none relative z-10"
+                />
+              </picture>
 
               {/* Floating Glass Info Chip 1 (Top-Left) */}
               <div className="group absolute left-[-40px] sm:left-[-48px] lg:left-[-36px] xl:left-[-24px] top-[16%] z-20 hidden items-center gap-2.5 rounded-2xl border border-white/60 bg-white/40 px-3.5 py-2.5 ring-1 ring-stone-900/5 backdrop-blur-md animate-float-chip-1 transition-all duration-300 hover:bg-white/60 lg:flex select-none">
@@ -1895,12 +1911,18 @@ export const LandingPage: React.FC<LandingPageProps> = ({
             {/* Left Side: Realistic Student Floating Cutout (Borderless, Transparent PNG on pure white) */}
             <div className="lg:col-span-5 flex items-center justify-center relative">
               <div className="relative w-full flex items-center justify-center">
-                <img
-                  src="/why-edujunction-student-cutout.png"
-                  alt="Student studying with EduJunction"
-                  className="w-full max-w-[360px] sm:max-w-[400px] lg:max-w-[440px] h-auto max-h-[420px] object-contain select-none transition-transform duration-500 hover:scale-105"
-                  loading="lazy"
-                />
+                <picture>
+                  <source srcSet="/why-edujunction-student-cutout.webp" type="image/webp" />
+                  <img
+                    src="/why-edujunction-student-cutout.png"
+                    alt="Student studying with EduJunction"
+                    width="440"
+                    height="420"
+                    className="w-full max-w-[360px] sm:max-w-[400px] lg:max-w-[440px] h-auto max-h-[420px] object-contain select-none transition-transform duration-500 hover:scale-105"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </picture>
               </div>
             </div>
 
@@ -2790,6 +2812,25 @@ export const LandingPage: React.FC<LandingPageProps> = ({
 
       {/* FAQ */}
       <section className="relative pt-16 pb-20 bg-gradient-to-b from-white to-amber-50/50 overflow-hidden border-t border-amber-200/60 shadow-[0_-12px_30px_-10px_rgba(251,191,36,0.15)]">
+        {/* Schema.org FAQPage Structured Data for AI Search Engines & Rich Results */}
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              "@context": "https://schema.org",
+              "@type": "FAQPage",
+              "mainEntity": faqs.map((f) => ({
+                "@type": "Question",
+                "name": f.q,
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": f.a,
+                },
+              })),
+            }),
+          }}
+        />
+
         {/* Background Glow */}
         <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-yellow-200/20 blur-[100px] rounded-full pointer-events-none z-0"></div>
 
@@ -2801,7 +2842,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
               FAQ
             </div>
             <h2
-              className="mt-6 text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-black tracking-normal text-stone-900 capitalize whitespace-nowrap"
+              className="mt-6 text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-black tracking-normal text-stone-900 capitalize sm:whitespace-nowrap"
               style={{ wordSpacing: "0.25em" }}
             >
               Your Questions Our Answers
@@ -2821,10 +2862,13 @@ export const LandingPage: React.FC<LandingPageProps> = ({
                     }`}
                 >
                   <button
+                    type="button"
                     onClick={() => setOpenFaq(open ? null : index)}
-                    className="w-full p-6 flex items-center justify-between gap-4 text-left font-bold text-stone-800 cursor-pointer"
+                    aria-expanded={open}
+                    aria-controls={`faq-answer-${index}`}
+                    className="w-full p-5 sm:p-6 flex items-center justify-between gap-4 text-left font-bold text-stone-800 cursor-pointer min-h-[48px]"
                   >
-                    <span className="text-lg text-stone-900">{faq.q}</span>
+                    <span className="text-base sm:text-lg text-stone-900">{faq.q}</span>
                     <div
                       className={`w-8 h-8 rounded-full flex items-center justify-center shrink-0 transition-colors ${open
                         ? "bg-yellow-100 text-yellow-700"
@@ -2838,7 +2882,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
                   </button>
 
                   {open && (
-                    <div className="px-6 pb-6 text-stone-600 leading-relaxed pt-2 text-justify [text-align-last:left]">
+                    <div id={`faq-answer-${index}`} className="px-5 sm:px-6 pb-6 text-stone-600 leading-relaxed pt-2 text-justify [text-align-last:left] text-sm sm:text-base">
                       {faq.a}
                     </div>
                   )}
