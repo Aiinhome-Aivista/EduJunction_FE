@@ -4,4 +4,25 @@ Allow: /
 Disallow: /admin/
 Disallow: /api/
 
-Sitemap: https://www.edujunction.co.in/sitemap.xml
+# AI Crawlers & Search Agents
+User-agent: GPTBot
+Allow: /
+Disallow: /admin/
+Disallow: /api/
+
+User-agent: ClaudeBot
+Allow: /
+Disallow: /admin/
+Disallow: /api/
+
+User-agent: PerplexityBot
+Allow: /
+Disallow: /admin/
+Disallow: /api/
+
+User-agent: Google-Extended
+Allow: /
+Disallow: /admin/
+Disallow: /api/
+
+Sitemap: https://edujunction.co.in/sitemap.xml

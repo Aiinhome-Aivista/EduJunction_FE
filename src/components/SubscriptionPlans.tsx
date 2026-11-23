@@ -38,6 +38,7 @@ import { useNavigate } from 'react-router-dom';
 import ApiServices from '../services/ApiServices';
 import { Board, ClassGrade, Subject } from '../types';
 import { ModelPaperViewerModal } from './ModelPaperViewerModal';
+import { loadRazorpayScript } from '../utils/razorpayLoader';
 
 declare global {
   interface Window {
@@ -489,6 +490,10 @@ export const SubscriptionPlans: React.FC<SubscriptionPlansProps> = ({
 
       const keyId = orderData.keyId || '';
       const isRealRazorpayKey = keyId && (keyId.startsWith('rzp_test_') || keyId.startsWith('rzp_live_')) && !keyId.includes('demo') && !keyId.includes('mock');
+
+      if (isRealRazorpayKey) {
+        await loadRazorpayScript();
+      }
 
       // If Razorpay SDK is available and a live/test key is set, open official popup
       if (typeof window !== 'undefined' && window.Razorpay && isRealRazorpayKey) {
