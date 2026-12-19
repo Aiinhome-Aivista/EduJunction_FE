@@ -373,7 +373,7 @@ export const SeoAdminManager: React.FC = () => {
                     type="text"
                     value={formOgImage}
                     onChange={(e) => setFormOgImage(e.target.value)}
-                    placeholder="https://www.edujunction.co.in/og-banner.png"
+                    placeholder="https://edujunction.co.in/og-banner.png"
                     className="w-full px-3 py-2 bg-stone-50 border border-stone-200 rounded-xl text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-yellow-400"
                   />
                 </div>
@@ -383,7 +383,7 @@ export const SeoAdminManager: React.FC = () => {
                     type="text"
                     value={formCanonicalUrl}
                     onChange={(e) => setFormCanonicalUrl(e.target.value)}
-                    placeholder="https://www.edujunction.co.in/about"
+                    placeholder="https://edujunction.co.in/about"
                     className="w-full px-3 py-2 bg-stone-50 border border-stone-200 rounded-xl text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-yellow-400"
                   />
                 </div>

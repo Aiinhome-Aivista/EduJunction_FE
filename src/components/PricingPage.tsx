@@ -109,8 +109,8 @@ export const PricingPage: React.FC = () => {
   return (
     <div className="min-h-screen bg-stone-50 text-stone-900 overflow-x-clip flex flex-col justify-between">
       <SEO
-        title="Affordable Board Prep Pricing | 2027 Model Question Papers - EduJunction"
-        description="Start free or get authentic 2027 Board Model Question Papers at ₹300 with step-by-step AI grading, mistake analysis, and parent diagnostic PDF reports."
+        title="EduJunction Pricing – Free & Premium Mock Test Plans"
+        description="Compare EduJunction's free starter and ₹300 per-paper options for CBSE, ICSE and ISC mock tests and model question papers. Start free today."
         keywords="board model question paper 2027 price, buy CBSE model question papers online, ICSE class 10 model question paper 2027, CBSE 2027 mock test subscription, affordable board exam practice papers, download solved model paper PDF, class 10 board test series price"
         canonicalUrl="https://edujunction.co.in/pricing"
       />
@@ -132,8 +132,11 @@ export const PricingPage: React.FC = () => {
               <span>Transparent &amp; Accessible Board Prep Pricing</span>
             </div>
 
-            {/* Main Headline with Word Spacing */}
-            <h1
+            {/* Main Headline & Tagline */}
+            <h1 className="text-xl sm:text-2xl font-black text-stone-900 tracking-tight mb-1.5">
+              Plans &amp; Pricing
+            </h1>
+            <p
               className="text-2xl sm:text-4xl lg:text-4xl xl:text-5xl font-black text-stone-900 tracking-tight leading-[1.15] max-w-4xl mx-auto uppercase"
               style={{ wordSpacing: '0.15em' }}
             >
@@ -141,7 +144,7 @@ export const PricingPage: React.FC = () => {
               <span className="bg-gradient-to-r from-amber-500 via-yellow-500 to-orange-500 bg-clip-text text-transparent">
                 NOT OVERPRICED TUITION
               </span>
-            </h1>
+            </p>
 
             <p className="mt-2 sm:mt-2.5 text-stone-600 text-xs sm:text-sm font-medium max-w-xl mx-auto leading-normal">
               Transparent, student-friendly pricing for CBSE, ICSE &amp; ISC candidates. Start free with instant result — zero credit card required.

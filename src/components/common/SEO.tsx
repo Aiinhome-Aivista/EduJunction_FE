@@ -14,7 +14,7 @@ export const SEO: React.FC<SEOProps> = ({
   title = 'EduJunction – AI-Powered Adaptive Learning & Board Model Papers',
   description = 'Prepare for CBSE, ICSE, ISC Board Exams with authentic 2027 Model Question Papers and instant AI evaluation.',
   keywords = 'EduJunction, CBSE model papers, ICSE model question papers, ISC board exams, class 10 mock test',
-  ogImage = 'https://www.edujunction.co.in/og-banner.png',
+  ogImage = 'https://edujunction.co.in/og-banner.png',
   ogType = 'website',
   canonicalUrl,
   jsonLd,
@@ -48,7 +48,9 @@ export const SEO: React.FC<SEOProps> = ({
     setMetaTag('meta[property="og:image"]', 'property', 'og:image', ogImage);
     setMetaTag('meta[property="og:type"]', 'property', 'og:type', ogType);
 
-    const currentUrl = canonicalUrl || (typeof window !== 'undefined' ? window.location.href : '');
+    const currentUrl =
+      canonicalUrl ||
+      (typeof window !== 'undefined' ? `https://edujunction.co.in${window.location.pathname}` : '');
     if (currentUrl) {
       setMetaTag('meta[property="og:url"]', 'property', 'og:url', currentUrl);
       setMetaTag('meta[name="twitter:url"]', 'name', 'twitter:url', currentUrl);

@@ -83,7 +83,7 @@ export const InfoPage: React.FC<InfoPageProps> = ({ type }) => {
       <SEO
         title={`${current.title}`}
         description={current.metaDesc}
-        canonicalUrl={`https://www.edujunction.co.in/${type}`}
+        canonicalUrl={`https://edujunction.co.in/${type}`}
       />
 
       {/* Ambient Gradient Background Glows */}

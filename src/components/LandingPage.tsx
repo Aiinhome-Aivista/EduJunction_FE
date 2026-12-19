@@ -536,8 +536,8 @@ export const LandingPage: React.FC<LandingPageProps> = ({
       `}</style>
       {/* FIXED NAVBAR (Only the header stays fixed if needed) */}
       <SEO
-        title="EduJunction | Free CBSE, ICSE &amp; ISC Mock Tests &amp; Papers"
-        description="Practice free CBSE, ICSE &amp; ISC online mock tests, model question papers and exam prep with EduJunction. Instant AI evaluation and parent reports."
+        title="EduJunction – Free CBSE & ICSE Mock Tests, Class 9–12"
+        description="Practise chapter-wise CBSE, ICSE and ISC mock tests online for Class 9–12. Instant results, detailed solutions and progress reports. Start free."
         keywords="CBSE ICSE ISC mock tests online, free online mock tests for students, CBSE online mock test 2027, ICSE class 10 mock test with solutions, ISC class 12 practice test online, board exam preparation platform India, AI powered student diagnostic test, CBSE model question papers with answers"
         canonicalUrl="https://edujunction.co.in/"
       />
@@ -641,15 +641,19 @@ export const LandingPage: React.FC<LandingPageProps> = ({
                 </div>
               </div>
 
-              {/* Main Headline */}
-              <h1
-                className="text-5xl sm:text-6xl lg:text-6xl xl:text-7xl font-black leading-[1.05] tracking-tight [word-spacing:0.2em] capitalize mb-3.5 sm:mb-4 lg:mb-5"
+              {/* Main Tagline & H1 */}
+              <p
+                className="text-5xl sm:text-6xl lg:text-6xl xl:text-7xl font-black leading-[1.05] tracking-tight [word-spacing:0.2em] capitalize mb-2.5 sm:mb-3"
                 style={{ wordSpacing: '0.2em' }}
               >
                 LEARN SMARTER
                 <span className="block text-transparent bg-clip-text bg-gradient-to-r from-yellow-500 to-amber-500 mt-1 sm:mt-1.5">
                   GROW BETTER
                 </span>
+              </p>
+
+              <h1 className="text-lg sm:text-xl lg:text-2xl font-extrabold text-stone-900 tracking-tight mb-3">
+                Online Mock Tests for CBSE, ICSE &amp; ISC – Class 9 to 12
               </h1>
 
               {/* Subheading Description */}
@@ -2654,6 +2658,65 @@ export const LandingPage: React.FC<LandingPageProps> = ({
                 </div>
               );
             })}
+          </div>
+
+          {/* REAL SAMPLE QUESTIONS PREVIEW (NO LOGIN REQUIRED) */}
+          <div className="my-5 rounded-3xl bg-white border border-stone-200/90 p-4 sm:p-6 shadow-sm">
+            <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-4">
+              <div>
+                <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-black uppercase tracking-wider bg-amber-100 text-amber-900 border border-amber-300">
+                  Sample Questions • No Login Required
+                </span>
+                <h3 className="mt-1.5 text-base sm:text-lg font-black text-stone-900">
+                  Preview Real Board-Pattern Questions
+                </h3>
+              </div>
+              <button
+                type="button"
+                onClick={() => navigate('/quick-test')}
+                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-yellow-400 hover:bg-yellow-500 text-stone-950 font-black text-xs border border-amber-400/60 cursor-pointer shrink-0"
+              >
+                <span>Try Full Free Quick Test</span>
+                <ArrowRight className="w-3.5 h-3.5" />
+              </button>
+            </div>
+            <div className="grid md:grid-cols-3 gap-3.5">
+              {[
+                {
+                  meta: "CBSE • Class 10 • Mathematics",
+                  q: "If the discriminant b² - 4ac of a quadratic equation is equal to zero, then the roots are:",
+                  opts: ["A) Real and distinct", "B) Real and equal", "C) No real roots", "D) Imaginary"],
+                  ans: "Answer: B) Real and equal — When discriminant D = 0, both roots are real and equal (-b/2a).",
+                },
+                {
+                  meta: "CBSE • Class 10 • Science (Electricity)",
+                  q: "Which instrument is always connected in parallel across a component to measure potential difference?",
+                  opts: ["A) Ammeter", "B) Voltmeter", "C) Galvanometer", "D) Rheostat"],
+                  ans: "Answer: B) Voltmeter — A voltmeter has very high resistance and is always connected in parallel.",
+                },
+                {
+                  meta: "CBSE • Class 10 • Science (Optics)",
+                  q: "The refractive index of medium A with respect to medium B is 1.5. What is the refractive index of B with respect to A?",
+                  opts: ["A) 1.5", "B) 0.67", "C) 1.0", "D) 2.25"],
+                  ans: "Answer: B) 0.67 — Reciprocal of 1.5 is 1 / 1.5 = 2/3 ≈ 0.67.",
+                },
+              ].map((sample) => (
+                <div key={sample.q} className="rounded-2xl bg-stone-50 border border-stone-200 p-3.5 flex flex-col justify-between">
+                  <div>
+                    <div className="text-[11px] font-black text-amber-800 uppercase tracking-wide mb-1">{sample.meta}</div>
+                    <p className="text-xs sm:text-sm font-bold text-stone-900 leading-snug mb-2">{sample.q}</p>
+                    <ul className="space-y-1 text-[11px] text-stone-700 font-medium">
+                      {sample.opts.map((opt) => (
+                        <li key={opt}>{opt}</li>
+                      ))}
+                    </ul>
+                  </div>
+                  <p className="mt-2.5 pt-2 border-t border-stone-200 text-[11px] font-semibold text-emerald-800 leading-snug">
+                    {sample.ans}
+                  </p>
+                </div>
+              ))}
+            </div>
           </div>
 
           {/* HIGH-CONVERTING BOTTOM TRUST BAR */}

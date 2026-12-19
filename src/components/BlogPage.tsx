@@ -617,7 +617,7 @@ export const BlogPage: React.FC = () => {
         "name": "EduJunction",
         "logo": {
           "@type": "ImageObject",
-          "url": "https://www.edujunction.co.in/favicon.svg"
+          "url": "https://edujunction.co.in/favicon.svg"
         }
       },
       "datePublished": selectedPost.date
@@ -631,7 +631,7 @@ export const BlogPage: React.FC = () => {
           keywords={`${selectedPost.category || 'EdTech'}, EduJunction blog, board exam preparation`}
           ogImage={selectedPost.image || selectedPost.featuredImage}
           ogType="article"
-          canonicalUrl={`https://www.edujunction.co.in/blog/${selectedPost.slug || selectedPost.id}`}
+          canonicalUrl={`https://edujunction.co.in/blog/${selectedPost.slug || selectedPost.id}`}
           jsonLd={articleJsonLd}
         />
         <PublicHeader />
@@ -659,7 +659,7 @@ export const BlogPage: React.FC = () => {
         title="EdTech & Board Exam Insights – EduJunction Blog"
         description="Latest insights, study tips, exam strategies, and educational updates for CBSE, ICSE, and ISC students."
         keywords="EduJunction blog, board exam tips, study strategies, Class 10 preparation"
-        canonicalUrl="https://www.edujunction.co.in/blog"
+        canonicalUrl="https://edujunction.co.in/blog"
       />
       {/* ── Header */}
       <PublicHeader />

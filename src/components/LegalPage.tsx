@@ -70,7 +70,7 @@ export const LegalPage: React.FC<LegalPageProps> = ({ type }) => {
               ? 'EduJunction provides diagnostic educational assessments and learning tools. Read our platform disclaimer regarding automated evaluations and learning aids.'
               : 'EduJunction Terms of Service. Read the conditions, academic integrity rules, and legal terms governing the use of our platform.'
         }
-        canonicalUrl={`https://www.edujunction.co.in/${type}`}
+        canonicalUrl={`https://edujunction.co.in/${type}`}
       />
 
       {/* Background Ambient Glows */}

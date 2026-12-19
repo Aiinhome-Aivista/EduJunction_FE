@@ -398,8 +398,8 @@ export const QuickTestPage: React.FC = () => {
   return (
     <div className="quick-test-page min-h-screen bg-[#FFFDF8] font-sans text-stone-900 flex flex-col selection:bg-amber-200">
       <SEO
-        title="Free 5-Min Diagnostic Assessment Test | No Login Required - EduJunction"
-        description="Take a 5-minute free diagnostic practice test online without login or credit card. Get instant score, weakness analysis, and free PDF report."
+        title="Try a Free CBSE/ICSE Mock Test – No Sign-Up | EduJunction"
+        description="Take a free demo mock test now – no sign-up needed. See real board-pattern questions, timer, instant score and step-by-step solutions."
         keywords="free 5 minute online practice test, free diagnostic mock test online, instant online quiz for CBSE ICSE, free school assessment test with report, class 10 quick test online free, no login mock test for students"
         canonicalUrl="https://edujunction.co.in/quick-test"
       />
@@ -446,7 +446,7 @@ export const QuickTestPage: React.FC = () => {
                 className="text-2xl sm:text-3xl lg:text-4xl font-black text-stone-900 tracking-normal [word-spacing:0.25em] leading-tight"
                 style={{ wordSpacing: '0.25em' }}
               >
-                TAKE A <span className="bg-gradient-to-r from-amber-600 via-yellow-500 to-orange-500 bg-clip-text text-transparent">FREE QUICK TEST</span>
+                Try a Free <span className="bg-gradient-to-r from-amber-600 via-yellow-500 to-orange-500 bg-clip-text text-transparent">Mock Test</span>
               </h1>
               <p className="mt-2.5 text-stone-800 text-xs sm:text-sm lg:text-[15px] font-semibold leading-relaxed sm:whitespace-nowrap">
                 Experience EduJunction's syllabus-accurate question bank and instant evaluation with detailed solutions in just 5 minutes.
