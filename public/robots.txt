@@ -3,26 +3,51 @@ User-agent: *
 Allow: /
 Disallow: /admin/
 Disallow: /api/
+Disallow: /dashboard
+Disallow: /reports
+Disallow: /schedule
+Disallow: /schedule-exam
+Disallow: /children
+Disallow: /learning-path
+Disallow: /gamification
+Disallow: /fun-zone
+Disallow: /arena
+Disallow: /communication
+Disallow: /login
+Disallow: /register
+Disallow: /subscription
 
 # AI Crawlers & Search Agents
 User-agent: GPTBot
 Allow: /
 Disallow: /admin/
 Disallow: /api/
+Disallow: /dashboard
+Disallow: /login
+Disallow: /register
 
 User-agent: ClaudeBot
 Allow: /
 Disallow: /admin/
 Disallow: /api/
+Disallow: /dashboard
+Disallow: /login
+Disallow: /register
 
 User-agent: PerplexityBot
 Allow: /
 Disallow: /admin/
 Disallow: /api/
+Disallow: /dashboard
+Disallow: /login
+Disallow: /register
 
 User-agent: Google-Extended
 Allow: /
 Disallow: /admin/
 Disallow: /api/
+Disallow: /dashboard
+Disallow: /login
+Disallow: /register
 
 Sitemap: https://edujunction.co.in/sitemap.xml

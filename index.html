@@ -100,20 +100,32 @@
       rel="stylesheet">
   </noscript>
 
-  <!-- Google tag (gtag.js) -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-XSCN9EQ20N"></script>
+  <!-- Google tag (gtag.js) - deferred until after initial render to protect LCP -->
   <script>
     window.dataLayer = window.dataLayer || [];
     function gtag() { dataLayer.push(arguments); }
     gtag('js', new Date());
-
     gtag('config', 'G-XSCN9EQ20N');
 
-    // Force browser to always restore scroll position to top and reset route to / on refresh
+    window.addEventListener('load', function () {
+      var loadGtag = function () {
+        var s = document.createElement('script');
+        s.async = true;
+        s.src = 'https://www.googletagmanager.com/gtag/js?id=G-XSCN9EQ20N';
+        document.head.appendChild(s);
+      };
+      if ('requestIdleCallback' in window) {
+        requestIdleCallback(loadGtag, { timeout: 2500 });
+      } else {
+        setTimeout(loadGtag, 100);
+      }
+    });
+
+    // Force browser to always restore scroll position to top and reset alias sub-paths on refresh
     if ('scrollRestoration' in history) {
       history.scrollRestoration = 'manual';
     }
-    var landingSubPaths = ['/home', '/free-mock-papers-2027', '/model-papers-2027', '/actions-demo', '/for-everyone'];
+    var landingSubPaths = ['/home', '/actions-demo'];
     if (landingSubPaths.indexOf(window.location.pathname) !== -1) {
       window.history.replaceState(null, '', '/');
     }

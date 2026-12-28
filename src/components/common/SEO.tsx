@@ -7,6 +7,7 @@ export interface SEOProps {
   ogImage?: string;
   ogType?: 'website' | 'article';
   canonicalUrl?: string;
+  robots?: string;
   jsonLd?: object;
 }
 
@@ -17,6 +18,7 @@ export const SEO: React.FC<SEOProps> = ({
   ogImage = 'https://edujunction.co.in/og-banner.png',
   ogType = 'website',
   canonicalUrl,
+  robots = 'index, follow',
   jsonLd,
 }) => {
   useEffect(() => {
@@ -38,6 +40,7 @@ export const SEO: React.FC<SEOProps> = ({
 
     // 2. Standard Meta Tags
     setMetaTag('meta[name="description"]', 'name', 'description', description);
+    setMetaTag('meta[name="robots"]', 'name', 'robots', robots);
     if (keywords) {
       setMetaTag('meta[name="keywords"]', 'name', 'keywords', keywords);
     }
@@ -83,7 +86,7 @@ export const SEO: React.FC<SEOProps> = ({
       }
       scriptTag.textContent = JSON.stringify(jsonLd);
     }
-  }, [title, description, keywords, ogImage, ogType, canonicalUrl, jsonLd]);
+  }, [title, description, keywords, ogImage, ogType, canonicalUrl, robots, jsonLd]);
 
   return null;
 };

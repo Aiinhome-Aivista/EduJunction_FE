@@ -15,6 +15,7 @@ export const NotFoundPage: React.FC = () => {
         description="The page you are looking for does not exist or has been moved. Explore EduJunction free mock tests and model question papers."
         keywords="EduJunction, page not found"
         canonicalUrl="https://edujunction.co.in/404"
+        robots="noindex, nofollow"
       />
       <PublicHeader />
 

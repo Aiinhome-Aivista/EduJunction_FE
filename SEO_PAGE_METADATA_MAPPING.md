@@ -1,0 +1,19 @@
+# EduJunction Page Metadata Mapping
+
+| Route | Title | Meta Description | Canonical URL | Robots |
+| :--- | :--- | :--- | :--- | :--- |
+| `/` | `EduJunction – Free CBSE & ICSE Mock Tests, Class 9–12` | `Practise chapter-wise CBSE, ICSE and ISC mock tests online for Class 9–12. Instant results, detailed solutions and progress reports. Start free.` | `https://edujunction.co.in/` | `index, follow` |
+| `/features` | `Platform Features \| Online Exam Evaluation & Analytics - EduJunction` | `Explore EduJunction features: automated step-by-step evaluation, diagnostic weak-spot analysis, adaptive learning paths, and parent performance reports.` | `https://edujunction.co.in/features` | `index, follow` |
+| `/pricing` | `EduJunction Pricing – Free & Model Paper Plans` | `Compare EduJunction's Free Starter tier and ₹300 per-paper 2027 Model Question Paper options for CBSE, ICSE and ISC students. Start free today.` | `https://edujunction.co.in/pricing` | `index, follow` |
+| `/quick-test` | `Free 5-Min Diagnostic Mock Test – No Login \| EduJunction` | `Take a free 5-minute diagnostic practice test online without login or credit card. Get instant score, weakness analysis, and PDF report.` | `https://edujunction.co.in/quick-test` | `index, follow` |
+| `/free-mock-papers-2027` | `Free Board Mock Papers 2027 – CBSE, ICSE & ISC \| EduJunction` | `Practise free 2027 board mock tests and sample questions for CBSE, ICSE and ISC on EduJunction with instant evaluation.` | `https://edujunction.co.in/free-mock-papers-2027` | `index, follow` |
+| `/model-papers-2027` | `2027 Model Question Papers – CBSE, ICSE & ISC \| EduJunction` | `Board-aligned 2027 model question papers for CBSE, ICSE and ISC with step-by-step rubric grading and printable PDF answer reports.` | `https://edujunction.co.in/model-papers-2027` | `index, follow` |
+| `/for-everyone` | `EduJunction for Students, Parents & Teachers` | `See how EduJunction helps students practise smarter, gives parents clear diagnostic reports, and supports teachers with exam analytics.` | `https://edujunction.co.in/for-everyone` | `index, follow` |
+| `/blog` | `EdTech & Board Exam Insights – EduJunction Blog` | `Study guides, exam strategies, and board pattern insights for CBSE, ICSE, and ISC students and parents.` | `https://edujunction.co.in/blog` | `index, follow` |
+| `/blog/:slug` | `<Post Title> – EduJunction Blog` | `<Post Summary / Excerpt>` | `https://edujunction.co.in/blog/<slug>` | `index, follow` |
+| `/about` | `About EduJunction – Online Board Exam Prep Platform` | `Learn about EduJunction’s mission to help CBSE, ICSE, and ISC students identify weak topics and prepare effectively with diagnostic mock tests.` | `https://edujunction.co.in/about` | `index, follow` |
+| `/contact` | `Contact EduJunction – Support & Inquiries` | `Get in touch with the EduJunction team at support@edujunction.co.in for student, parent, or school support.` | `https://edujunction.co.in/contact` | `index, follow` |
+| `/privacy` | `Privacy Policy – EduJunction` | `Read the EduJunction Privacy Policy explaining how we collect, use, and protect student and parent information.` | `https://edujunction.co.in/privacy` | `index, follow` |
+| `/terms` | `Terms of Service – EduJunction` | `Read the Terms of Service governing the use of EduJunction’s mock tests, model question papers, and learning tools.` | `https://edujunction.co.in/terms` | `index, follow` |
+| `/disclaimer` | `Disclaimer – EduJunction` | `Read the EduJunction platform disclaimer regarding automated diagnostic evaluations and educational study aids.` | `https://edujunction.co.in/disclaimer` | `index, follow` |
+| `/404` | `Page Not Found \| EduJunction` | `The page you are looking for does not exist or has been moved. Explore EduJunction free mock tests and model question papers.` | `https://edujunction.co.in/404` | `noindex, nofollow` |

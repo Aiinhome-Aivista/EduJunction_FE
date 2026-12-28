@@ -545,6 +545,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
         <PublicHeader onOpenAuth={openAuth} />
       </div>
 
+      <main>
       {/* HERO SECTION (Full Viewport 100vh with Integrated Quick Value Strip) */}
       <section
         id="hero"
@@ -2955,6 +2956,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
           </div>
         </div>
       </section>
+      </main>
 
       {/* FOOTER */}
       <PublicFooter

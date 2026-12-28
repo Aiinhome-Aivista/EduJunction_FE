@@ -1,0 +1,30 @@
+# EduJunction
+
+> EduJunction (https://edujunction.co.in/) is an online board exam preparation and diagnostic mock test platform for CBSE, ICSE, and ISC students in India.
+
+## Core Offerings
+- **Free 5-Minute Quick Test (`/quick-test`)**: No login or credit card required. Instant score, weakness analysis, and downloadable PDF assessment report.
+- **2027 Board Model Question Papers (`/pricing`)**: Free Starter tier (₹0, 2 free 5-minute practice tests) and full 2027 Model Question Paper passes (₹300 per paper, 180-minute board-aligned paper with step-by-step AI rubric grading and printable PDF answer paper).
+- **Platform Features (`/features`)**: Instant automated step-by-step evaluation, diagnostic weak-spot radar, adaptive learning paths, and parent performance reports.
+- **EduJunction Blog (`/blog`)**: Exam preparation guides, board pattern breakdowns, and study strategies for students and parents.
+
+## Supported Boards
+- CBSE (Central Board of Secondary Education)
+- ICSE (Indian Certificate of Secondary Education)
+- ISC (Indian School Certificate)
+
+## Public Pages
+- [Home](https://edujunction.co.in/): Platform overview and interactive demo
+- [Features](https://edujunction.co.in/features): Evaluation engine, diagnostic radar, and adaptive paths
+- [Pricing](https://edujunction.co.in/pricing): Free Starter and ₹300 Model Question Paper plans
+- [Free Quick Test](https://edujunction.co.in/quick-test): 5-minute diagnostic mock test without login
+- [Blog](https://edujunction.co.in/blog): Board exam preparation articles
+- [About](https://edujunction.co.in/about): Brand mission and platform overview
+- [Contact](https://edujunction.co.in/contact): Support and inquiries (`support@edujunction.co.in`)
+- [Privacy Policy](https://edujunction.co.in/privacy)
+- [Terms of Service](https://edujunction.co.in/terms)
+- [Disclaimer](https://edujunction.co.in/disclaimer)
+
+## Contact
+- Website: https://edujunction.co.in/
+- Email: support@edujunction.co.in

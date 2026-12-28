@@ -1,0 +1,52 @@
+{
+  "schema_version": "1.0",
+  "name": "EduJunction",
+  "alternate_names": ["Edu Junction"],
+  "url": "https://edujunction.co.in/",
+  "description": "Online board exam preparation, diagnostic mock tests, and 2027 model question papers for CBSE, ICSE, and ISC students.",
+  "contact": {
+    "email": "support@edujunction.co.in"
+  },
+  "supported_boards": ["CBSE", "ICSE", "ISC"],
+  "public_resources": [
+    {
+      "name": "Home",
+      "url": "https://edujunction.co.in/",
+      "description": "EduJunction platform overview, interactive demo, and board exam practice entry point."
+    },
+    {
+      "name": "Free Quick Test",
+      "url": "https://edujunction.co.in/quick-test",
+      "description": "Free 5-minute online diagnostic practice test without login or credit card."
+    },
+    {
+      "name": "Platform Features",
+      "url": "https://edujunction.co.in/features",
+      "description": "Instant step-by-step evaluation, diagnostic weak-spot radar, adaptive learning paths, and parent reports."
+    },
+    {
+      "name": "Pricing & Plans",
+      "url": "https://edujunction.co.in/pricing",
+      "description": "Free Starter tier and ₹300 single-paper 2027 Model Question Paper pass."
+    },
+    {
+      "name": "EduJunction Blog",
+      "url": "https://edujunction.co.in/blog",
+      "description": "Study guides and board exam preparation strategies for students and parents."
+    },
+    {
+      "name": "About EduJunction",
+      "url": "https://edujunction.co.in/about",
+      "description": "Platform mission, team purpose, and educational focus."
+    },
+    {
+      "name": "Contact",
+      "url": "https://edujunction.co.in/contact",
+      "description": "Support contact information for students, parents, and educators."
+    }
+  ],
+  "documentation": {
+    "llms_txt": "https://edujunction.co.in/llms.txt",
+    "sitemap": "https://edujunction.co.in/sitemap.xml"
+  }
+}

@@ -26,7 +26,7 @@ import ApiServices, {
   clearTokens,
   decodeTokenPayload,
 } from '../services/ApiServices';
-import { useGoogleLogin } from '@react-oauth/google';
+import { GoogleOAuthProvider, useGoogleLogin } from '@react-oauth/google';
 
 interface MasterOption {
   id: number;
@@ -41,7 +41,7 @@ interface LoginPageProps {
   initialPersona?: 'parent' | 'student';
 }
 
-export const LoginPage: React.FC<LoginPageProps> = ({
+const LoginPageInner: React.FC<LoginPageProps> = ({
   onAuthenticated,
   onBackToLanding,
   onClose,
@@ -1766,6 +1766,15 @@ export const LoginPage: React.FC<LoginPageProps> = ({
         </div>
       )}
     </div>
+  );
+};
+
+export const LoginPage: React.FC<LoginPageProps> = (props) => {
+  const googleClientId = import.meta.env.VITE_GOOGLE_CLIENT_ID || '';
+  return (
+    <GoogleOAuthProvider clientId={googleClientId}>
+      <LoginPageInner {...props} />
+    </GoogleOAuthProvider>
   );
 };
 

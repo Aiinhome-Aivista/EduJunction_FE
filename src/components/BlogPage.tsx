@@ -602,25 +602,57 @@ export const BlogPage: React.FC = () => {
 
   // ── Detail view
   if (selectedPost) {
+    const postUrl = `https://edujunction.co.in/blog/${selectedPost.slug || selectedPost.id}`;
     const articleJsonLd = {
       "@context": "https://schema.org",
-      "@type": "BlogPosting",
-      "headline": selectedPost.title,
-      "description": selectedPost.excerpt,
-      "image": selectedPost.image || selectedPost.featuredImage,
-      "author": {
-        "@type": "Person",
-        "name": selectedPost.author || "EduJunction Team"
-      },
-      "publisher": {
-        "@type": "Organization",
-        "name": "EduJunction",
-        "logo": {
-          "@type": "ImageObject",
-          "url": "https://edujunction.co.in/favicon.svg"
+      "@graph": [
+        {
+          "@type": "BlogPosting",
+          "headline": selectedPost.title,
+          "description": selectedPost.excerpt,
+          "image": selectedPost.image || selectedPost.featuredImage || "https://edujunction.co.in/og-banner.png",
+          "mainEntityOfPage": {
+            "@type": "WebPage",
+            "@id": postUrl
+          },
+          "author": {
+            "@type": "Person",
+            "name": selectedPost.author || "EduJunction Team"
+          },
+          "publisher": {
+            "@type": "Organization",
+            "name": "EduJunction",
+            "logo": {
+              "@type": "ImageObject",
+              "url": "https://edujunction.co.in/favicon.svg"
+            }
+          },
+          "datePublished": selectedPost.date
+        },
+        {
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Home",
+              "item": "https://edujunction.co.in/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Blog",
+              "item": "https://edujunction.co.in/blog"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": selectedPost.title,
+              "item": postUrl
+            }
+          ]
         }
-      },
-      "datePublished": selectedPost.date
+      ]
     };
 
     return (
