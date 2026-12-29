@@ -9,6 +9,7 @@ export interface SEOProps {
   canonicalUrl?: string;
   robots?: string;
   jsonLd?: object;
+  breadcrumbs?: Array<{ name: string; url: string }>;
 }
 
 export const SEO: React.FC<SEOProps> = ({
@@ -20,6 +21,7 @@ export const SEO: React.FC<SEOProps> = ({
   canonicalUrl,
   robots = 'index, follow',
   jsonLd,
+  breadcrumbs,
 }) => {
   useEffect(() => {
     // 1. Set document title
@@ -76,8 +78,9 @@ export const SEO: React.FC<SEOProps> = ({
     }
 
     // 6. JSON-LD Structured Data
+    const existingJsonLd = document.getElementById('seo-json-ld');
     if (jsonLd) {
-      let scriptTag = document.getElementById('seo-json-ld');
+      let scriptTag = existingJsonLd;
       if (!scriptTag) {
         scriptTag = document.createElement('script');
         scriptTag.id = 'seo-json-ld';
@@ -85,8 +88,34 @@ export const SEO: React.FC<SEOProps> = ({
         document.head.appendChild(scriptTag);
       }
       scriptTag.textContent = JSON.stringify(jsonLd);
+    } else if (existingJsonLd) {
+      existingJsonLd.remove();
     }
-  }, [title, description, keywords, ogImage, ogType, canonicalUrl, robots, jsonLd]);
+
+    // 7. BreadcrumbList JSON-LD
+    const existingBreadcrumb = document.getElementById('seo-breadcrumb-json-ld');
+    if (breadcrumbs && breadcrumbs.length > 0) {
+      let bcTag = existingBreadcrumb;
+      if (!bcTag) {
+        bcTag = document.createElement('script');
+        bcTag.id = 'seo-breadcrumb-json-ld';
+        bcTag.setAttribute('type', 'application/ld+json');
+        document.head.appendChild(bcTag);
+      }
+      bcTag.textContent = JSON.stringify({
+        '@context': 'https://schema.org',
+        '@type': 'BreadcrumbList',
+        itemListElement: breadcrumbs.map((item, idx) => ({
+          '@type': 'ListItem',
+          position: idx + 1,
+          name: item.name,
+          item: item.url,
+        })),
+      });
+    } else if (existingBreadcrumb) {
+      existingBreadcrumb.remove();
+    }
+  }, [title, description, keywords, ogImage, ogType, canonicalUrl, robots, jsonLd, breadcrumbs]);
 
   return null;
 };

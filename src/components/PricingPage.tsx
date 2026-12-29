@@ -1,5 +1,5 @@
-import React, { useState, useEffect } from 'react';
-import { useNavigate } from 'react-router-dom';
+import React, { useState, useEffect, lazy, Suspense } from 'react';
+import { useNavigate, Link } from 'react-router-dom';
 import {
   Sparkles,
   Zap,
@@ -31,8 +31,9 @@ import {
 import { PublicHeader } from './common/PublicHeader';
 import { PublicFooter } from './common/PublicFooter';
 import { SEO } from './common/SEO';
-import { LoginPage } from './LoginPage';
 import ApiServices, { getStoredTokens } from '../services/ApiServices';
+
+const LoginPage = lazy(() => import('./LoginPage').then(m => ({ default: m.LoginPage })));
 
 export const PricingPage: React.FC = () => {
   const navigate = useNavigate();
@@ -106,6 +107,73 @@ export const PricingPage: React.FC = () => {
     features: [],
   };
 
+  const pricingFaqs = [
+    {
+      q: 'Can I try EduJunction for free before paying anything?',
+      a: 'Yes, absolutely! You can start immediately with our Free Starter tier which includes 2 full 5-minute quick diagnostic tests with instant AI grading. No credit card, payment details, or lengthy forms are required.',
+    },
+    {
+      q: 'Are the questions aligned with the latest 2025–2026 board exam pattern?',
+      a: 'Yes, 100%. All questions are strictly mapped to the latest CBSE, ICSE, and ISC council blueprints. This includes Section A (MCQs & Assertion-Reasoning), Section B (Short Answers), Section C, Section D (Long Answers), and Section E (Competency-based Case Studies).',
+    },
+    {
+      q: 'Can I download the question papers to practice offline on paper?',
+      a: 'Yes! All purchased model papers and subject packs come with one-click downloadable offline PDF question papers and complete step-by-step answer keys, formatted perfectly for standard A4 printing.',
+    },
+    {
+      q: 'How does the instant AI step evaluation work for subjective questions?',
+      a: 'Unlike generic test sites that only check multiple-choice answers, EduJunction uses step-marking rubrics formulated from official board evaluator guidelines. It breaks down numerical formulas, derivations, and explanations to award appropriate partial credit and highlight mistakes.',
+    },
+    {
+      q: 'Can parents monitor test scores and schedules?',
+      a: 'Yes! When you register a parent account or link a child sub-account, parents receive real-time test completion summaries, can schedule weekend mock exams, and download comprehensive shareable dossiers.',
+    },
+    {
+      q: 'What payment methods are supported?',
+      a: 'We use Razorpay 256-bit encrypted checkout supporting all popular Indian payment options: UPI (Google Pay, PhonePe, Paytm, BHIM), Credit/Debit Cards (Visa, Mastercard, RuPay), and NetBanking across 50+ banks.',
+    },
+  ];
+
+  const livePlan = dbPlans.length > 0 ? dbPlans[0] : null;
+  const hasGenuineOffer = !!(livePlan && typeof livePlan.priceInr === 'number' && livePlan.priceInr > 0);
+
+  const pricingJsonLd = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      ...(hasGenuineOffer
+        ? [
+            {
+              '@type': 'Product',
+              name: livePlan.planName,
+              description: livePlan.description || 'A complete model question paper with board-aligned evaluation.',
+              brand: {
+                '@type': 'Brand',
+                name: 'EduJunction',
+              },
+              offers: {
+                '@type': 'Offer',
+                url: 'https://edujunction.co.in/pricing',
+                priceCurrency: 'INR',
+                price: String(livePlan.priceInr),
+                availability: 'https://schema.org/InStock',
+              },
+            },
+          ]
+        : []),
+      {
+        '@type': 'FAQPage',
+        mainEntity: pricingFaqs.map((f) => ({
+          '@type': 'Question',
+          name: f.q,
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: f.a,
+          },
+        })),
+      },
+    ],
+  };
+
   return (
     <div className="min-h-screen bg-stone-50 text-stone-900 overflow-x-clip flex flex-col justify-between">
       <SEO
@@ -113,6 +181,11 @@ export const PricingPage: React.FC = () => {
         description="Compare EduJunction's free starter and ₹300 per-paper options for CBSE, ICSE and ISC mock tests and model question papers. Start free today."
         keywords="board model question paper 2027 price, buy CBSE model question papers online, ICSE class 10 model question paper 2027, CBSE 2027 mock test subscription, affordable board exam practice papers, download solved model paper PDF, class 10 board test series price"
         canonicalUrl="https://edujunction.co.in/pricing"
+        jsonLd={pricingJsonLd}
+        breadcrumbs={[
+          { name: 'Home', url: 'https://edujunction.co.in/' },
+          { name: 'Pricing', url: 'https://edujunction.co.in/pricing' },
+        ]}
       />
       {/* Header */}
       <PublicHeader onOpenAuth={openAuth} />
@@ -244,6 +317,18 @@ export const PricingPage: React.FC = () => {
                 </div>
               </div>
             </div>
+
+            <div className="mt-8 flex flex-wrap items-center justify-center gap-4 text-xs sm:text-sm font-bold text-stone-700">
+              <Link to="/quick-test" className="px-4 py-2 rounded-xl bg-amber-100/80 hover:bg-amber-200/80 text-amber-950 transition-colors">
+                Try Free 5-Min Quick Test →
+              </Link>
+              <Link to="/features" className="px-4 py-2 rounded-xl bg-white border border-stone-200 hover:border-amber-300 text-stone-800 transition-colors">
+                Explore Platform Features →
+              </Link>
+              <Link to="/blog" className="px-4 py-2 rounded-xl bg-white border border-stone-200 hover:border-amber-300 text-stone-800 transition-colors">
+                Exam Prep Tips &amp; Blog →
+              </Link>
+            </div>
           </div>
         </section>
 
@@ -285,6 +370,18 @@ export const PricingPage: React.FC = () => {
                 <p className="mt-1 text-xs text-stone-500">Download formatted PDF question papers and official marking schemes for desk practice.</p>
               </div>
             </div>
+
+            <div className="mt-8 flex flex-wrap items-center justify-center gap-4 text-xs sm:text-sm font-bold text-stone-700">
+              <Link to="/quick-test" className="px-4 py-2 rounded-xl bg-amber-100/80 hover:bg-amber-200/80 text-amber-950 transition-colors">
+                Try Free 5-Min Quick Test →
+              </Link>
+              <Link to="/features" className="px-4 py-2 rounded-xl bg-white border border-stone-200 hover:border-amber-300 text-stone-800 transition-colors">
+                Explore Platform Features →
+              </Link>
+              <Link to="/blog" className="px-4 py-2 rounded-xl bg-white border border-stone-200 hover:border-amber-300 text-stone-800 transition-colors">
+                Exam Prep Tips &amp; Blog →
+              </Link>
+            </div>
           </div>
         </section>
 
@@ -310,32 +407,7 @@ export const PricingPage: React.FC = () => {
             </div>
 
             <div className="space-y-3">
-              {[
-                {
-                  q: 'Can I try EduJunction for free before paying anything?',
-                  a: 'Yes, absolutely! You can start immediately with our Free Starter tier which includes 2 full 5-minute quick diagnostic tests with instant AI grading. No credit card, payment details, or lengthy forms are required.',
-                },
-                {
-                  q: 'Are the questions aligned with the latest 2025–2026 board exam pattern?',
-                  a: 'Yes, 100%. All questions are strictly mapped to the latest CBSE, ICSE, and ISC council blueprints. This includes Section A (MCQs & Assertion-Reasoning), Section B (Short Answers), Section C, Section D (Long Answers), and Section E (Competency-based Case Studies).',
-                },
-                {
-                  q: 'Can I download the question papers to practice offline on paper?',
-                  a: 'Yes! All purchased model papers and subject packs come with one-click downloadable offline PDF question papers and complete step-by-step answer keys, formatted perfectly for standard A4 printing.',
-                },
-                {
-                  q: 'How does the instant AI step evaluation work for subjective questions?',
-                  a: 'Unlike generic test sites that only check multiple-choice answers, EduJunction uses step-marking rubrics formulated from official board evaluator guidelines. It breaks down numerical formulas, derivations, and explanations to award appropriate partial credit and highlight mistakes.',
-                },
-                {
-                  q: 'Can parents monitor test scores and schedules?',
-                  a: 'Yes! When you register a parent account or link a child sub-account, parents receive real-time test completion summaries, can schedule weekend mock exams, and download comprehensive shareable dossiers.',
-                },
-                {
-                  q: 'What payment methods are supported?',
-                  a: 'We use Razorpay 256-bit encrypted checkout supporting all popular Indian payment options: UPI (Google Pay, PhonePe, Paytm, BHIM), Credit/Debit Cards (Visa, Mastercard, RuPay), and NetBanking across 50+ banks.',
-                },
-              ].map((faq, idx) => (
+              {pricingFaqs.map((faq, idx) => (
                 <div
                   key={idx}
                   className="rounded-2xl border border-stone-200/90 bg-white overflow-hidden shadow-2xs transition-all"
@@ -359,6 +431,18 @@ export const PricingPage: React.FC = () => {
                 </div>
               ))}
             </div>
+
+            <div className="mt-8 flex flex-wrap items-center justify-center gap-4 text-xs sm:text-sm font-bold text-stone-700">
+              <Link to="/quick-test" className="px-4 py-2 rounded-xl bg-amber-100/80 hover:bg-amber-200/80 text-amber-950 transition-colors">
+                Try Free 5-Min Quick Test →
+              </Link>
+              <Link to="/features" className="px-4 py-2 rounded-xl bg-white border border-stone-200 hover:border-amber-300 text-stone-800 transition-colors">
+                Explore Platform Features →
+              </Link>
+              <Link to="/blog" className="px-4 py-2 rounded-xl bg-white border border-stone-200 hover:border-amber-300 text-stone-800 transition-colors">
+                Exam Prep Tips &amp; Blog →
+              </Link>
+            </div>
           </div>
         </section>
 
@@ -377,15 +461,17 @@ export const PricingPage: React.FC = () => {
         className={`fixed inset-y-0 right-0 z-50 w-full sm:w-[540px] bg-white shadow-2xl transform transition-transform duration-500 ease-in-out ${authModal.isOpen ? 'translate-x-0' : 'translate-x-full pointer-events-none'}`}
       >
         {authModal.isOpen && (
-          <LoginPage
-            initialMode={authModal.mode}
-            initialPersona={authModal.defaultRole}
-            onClose={() => setAuthModal(prev => ({ ...prev, isOpen: false }))}
-            onAuthenticated={() => {
-              setAuthModal(prev => ({ ...prev, isOpen: false }));
-              navigate('/dashboard');
-            }}
-          />
+          <Suspense fallback={<div className="flex h-full items-center justify-center"><div className="w-8 h-8 border-3 border-yellow-400 border-t-transparent rounded-full animate-spin" /></div>}>
+            <LoginPage
+              initialMode={authModal.mode}
+              initialPersona={authModal.defaultRole}
+              onClose={() => setAuthModal(prev => ({ ...prev, isOpen: false }))}
+              onAuthenticated={() => {
+                setAuthModal(prev => ({ ...prev, isOpen: false }));
+                navigate('/dashboard');
+              }}
+            />
+          </Suspense>
         )}
       </div>
     </div>

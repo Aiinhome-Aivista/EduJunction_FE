@@ -1,6 +1,6 @@
 import { StrictMode, lazy, Suspense } from 'react';
 import { createRoot } from 'react-dom/client';
-import { BrowserRouter, Routes, Route } from 'react-router-dom';
+import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 import App from './App.tsx';
 import './index.css';
 
@@ -41,6 +41,11 @@ createRoot(document.getElementById('root')!).render(
 
           {/* Dedicated Zero-Auth Free Demo Quick Test Route */}
           <Route path="/quick-test" element={<QuickTestPage />} />
+
+          {/* Legacy GSC URLs mapped to their relevant modern equivalents */}
+          <Route path="/how-it-works" element={<Navigate to="/features" replace />} />
+          <Route path="/demo" element={<Navigate to="/quick-test" replace />} />
+          <Route path="/roles" element={<Navigate to="/for-everyone" replace />} />
 
           {/* Dedicated Public Features & Pricing Routes */}
           <Route path="/features" element={<FeaturesPage />} />

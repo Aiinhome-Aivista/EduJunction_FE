@@ -5,6 +5,7 @@ ErrorDocument 404 /404.html
 # 1. Single-hop 301 redirects for legacy/alias routes -> canonical HTTPS non-www
 RewriteRule ^demo/?$ https://edujunction.co.in/quick-test [R=301,L]
 RewriteRule ^how-it-works/?$ https://edujunction.co.in/features [R=301,L]
+RewriteRule ^roles/?$ https://edujunction.co.in/for-everyone [R=301,L]
 
 # 2. Single-hop 301: http or www -> https://edujunction.co.in (preserving path and query)
 RewriteCond %{HTTPS} !=on [OR]

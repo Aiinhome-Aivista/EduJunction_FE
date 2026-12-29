@@ -1,5 +1,5 @@
-import React, { useEffect, useState } from 'react';
-import { useLocation, useNavigate } from 'react-router-dom';
+import React, { useEffect, useState, lazy, Suspense } from 'react';
+import { useLocation, useNavigate, Link } from 'react-router-dom';
 import {
   Sparkles,
   Zap,
@@ -29,7 +29,8 @@ import {
 import { PublicHeader } from './common/PublicHeader';
 import { PublicFooter } from './common/PublicFooter';
 import { SEO } from './common/SEO';
-import { LoginPage } from './LoginPage';
+
+const LoginPage = lazy(() => import('./LoginPage').then(m => ({ default: m.LoginPage })));
 
 export const FeaturesPage: React.FC = () => {
   const navigate = useNavigate();
@@ -86,6 +87,10 @@ export const FeaturesPage: React.FC = () => {
         description="Explore EduJunction features: 0.05s AI grading, diagnostic weak-spot radar, adaptive learning paths, and comprehensive parent performance analytics."
         keywords="AI powered student assessment platform, instant test evaluation for board students, student weak spot analysis tool, adaptive learning path for CBSE ICSE, automated step by step exam grading, parent monitoring dashboard for student exams, board exam rubric marking AI"
         canonicalUrl="https://edujunction.co.in/features"
+        breadcrumbs={[
+          { name: 'Home', url: 'https://edujunction.co.in/' },
+          { name: 'Features', url: 'https://edujunction.co.in/features' },
+        ]}
       />
       {/* Header */}
       <PublicHeader onOpenAuth={openAuth} />
@@ -618,6 +623,40 @@ export const FeaturesPage: React.FC = () => {
                 </tbody>
               </table>
             </div>
+
+            <div className="mt-10 grid md:grid-cols-2 gap-5 text-left">
+              <div className="rounded-2xl bg-white border border-stone-200 p-5 sm:p-6 shadow-2xs">
+                <h2 className="text-base sm:text-lg font-black text-stone-900 mb-2">
+                  How does AI-assisted evaluation work on EduJunction?
+                </h2>
+                <p className="text-xs sm:text-sm text-stone-600 leading-relaxed">
+                  EduJunction evaluates student responses against curriculum-aligned marking rubrics. For objective questions, answers are checked immediately; for subjective steps, the system reviews formulas, key concepts, and explanation structure to provide step-wise feedback and highlight conceptual gaps.
+                </p>
+                <p className="mt-2 text-xs text-stone-500 leading-relaxed">
+                  <strong>Note on limitations:</strong> Automated evaluation is designed as a fast diagnostic study aid. While it follows structured rubrics, nuanced handwriting or unconventional valid methods may still benefit from teacher or parent review.
+                </p>
+              </div>
+              <div className="rounded-2xl bg-white border border-stone-200 p-5 sm:p-6 shadow-2xs">
+                <h2 className="text-base sm:text-lg font-black text-stone-900 mb-2">
+                  How can students identify weak topics before board exams?
+                </h2>
+                <p className="text-xs sm:text-sm text-stone-600 leading-relaxed">
+                  Every completed mock test or quick assessment records chapter-level accuracy and time spent per question. EduJunction aggregates these signals into a topic-level breakdown so students and parents can focus revision on high-impact weak areas rather than repeating already mastered chapters.
+                </p>
+              </div>
+            </div>
+
+            <div className="mt-8 flex flex-wrap items-center justify-center gap-4 text-xs sm:text-sm font-bold text-stone-700">
+              <Link to="/quick-test" className="px-4 py-2 rounded-xl bg-amber-100/80 hover:bg-amber-200/80 text-amber-950 transition-colors">
+                Try Free 5-Min Quick Test →
+              </Link>
+              <Link to="/pricing" className="px-4 py-2 rounded-xl bg-white border border-stone-200 hover:border-amber-300 text-stone-800 transition-colors">
+                View ₹300 Model Paper Plans →
+              </Link>
+              <Link to="/blog" className="px-4 py-2 rounded-xl bg-white border border-stone-200 hover:border-amber-300 text-stone-800 transition-colors">
+                Read Board Exam Guides →
+              </Link>
+            </div>
           </div>
         </section>
 
@@ -636,15 +675,17 @@ export const FeaturesPage: React.FC = () => {
         className={`fixed inset-y-0 right-0 z-50 w-full sm:w-[540px] bg-white shadow-2xl transform transition-transform duration-500 ease-in-out ${authModal.isOpen ? 'translate-x-0' : 'translate-x-full pointer-events-none'}`}
       >
         {authModal.isOpen && (
-          <LoginPage
-            initialMode={authModal.mode}
-            initialPersona={authModal.defaultRole}
-            onClose={() => setAuthModal(prev => ({ ...prev, isOpen: false }))}
-            onAuthenticated={() => {
-              setAuthModal(prev => ({ ...prev, isOpen: false }));
-              navigate('/dashboard');
-            }}
-          />
+          <Suspense fallback={<div className="flex h-full items-center justify-center"><div className="w-8 h-8 border-3 border-yellow-400 border-t-transparent rounded-full animate-spin" /></div>}>
+            <LoginPage
+              initialMode={authModal.mode}
+              initialPersona={authModal.defaultRole}
+              onClose={() => setAuthModal(prev => ({ ...prev, isOpen: false }))}
+              onAuthenticated={() => {
+                setAuthModal(prev => ({ ...prev, isOpen: false }));
+                navigate('/dashboard');
+              }}
+            />
+          </Suspense>
         )}
       </div>
     </div>

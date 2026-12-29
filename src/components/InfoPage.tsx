@@ -84,6 +84,10 @@ export const InfoPage: React.FC<InfoPageProps> = ({ type }) => {
         title={`${current.title}`}
         description={current.metaDesc}
         canonicalUrl={`https://edujunction.co.in/${type}`}
+        breadcrumbs={[
+          { name: 'Home', url: 'https://edujunction.co.in/' },
+          { name: type === 'about' ? 'About Us' : 'Contact Us', url: `https://edujunction.co.in/${type}` },
+        ]}
       />
 
       {/* Ambient Gradient Background Glows */}
@@ -134,11 +138,25 @@ export const InfoPage: React.FC<InfoPageProps> = ({ type }) => {
                 <div className="w-10 h-10 rounded-xl bg-amber-500 text-white flex items-center justify-center shadow-md shadow-amber-500/20">
                   <BookOpen className="w-5 h-5" />
                 </div>
-                <h2 className="text-2xl font-bold text-stone-900 tracking-tight">Our Story</h2>
+                <h2 className="text-2xl font-bold text-stone-900 tracking-tight">What is EduJunction?</h2>
               </div>
               <p className="text-stone-700 leading-relaxed text-base sm:text-lg text-justify [text-align-last:left]">
-                Edu<span className="text-yellow-500 font-semibold">Junction</span> began as an idea to solve one of education&apos;s oldest problems — the <span className="text-amber-700 font-semibold">&ldquo;one-size-fits-all&rdquo;</span> classroom. Traditional learning systems often leave students behind or fail to challenge them enough. We set out to build a smarter platform that meets every learner exactly where they are, using diagnostic assessments, adaptive content, and gamified engagement to make learning both effective and enjoyable.
+                Edu<span className="text-yellow-500 font-semibold">Junction</span> is an online educational platform that helps CBSE, ICSE, and ISC students prepare for school examinations through diagnostic mock tests, board-aligned model question papers, AI-assisted evaluation, and student performance insights. We set out to replace &ldquo;one-size-fits-all&rdquo; preparation with structured practice that highlights weak topics early and keeps parents informed.
               </p>
+              <div className="mt-5 grid sm:grid-cols-2 gap-4 text-xs sm:text-sm text-stone-600">
+                <div className="p-4 rounded-2xl bg-white/80 border border-amber-200/60">
+                  <h3 className="font-bold text-stone-900 mb-1">How Tests &amp; Evaluation Work</h3>
+                  <p className="leading-relaxed">
+                    Questions are structured around board syllabus blueprints. Automated evaluation provides fast rubric-based feedback as a study aid, though it has natural limitations and complements—rather than replaces—teacher guidance.
+                  </p>
+                </div>
+                <div className="p-4 rounded-2xl bg-white/80 border border-amber-200/60">
+                  <h3 className="font-bold text-stone-900 mb-1">Student Privacy &amp; Access</h3>
+                  <p className="leading-relaxed">
+                    Student reports, child PINs, and parent dashboards are protected behind authentication and are never exposed to public search indexes.
+                  </p>
+                </div>
+              </div>
             </div>
 
             {/* Mission & Vision Cards */}

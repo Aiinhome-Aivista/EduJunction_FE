@@ -18,6 +18,22 @@ Disallow: /register
 Disallow: /subscription
 
 # AI Crawlers & Search Agents
+User-agent: OAI-SearchBot
+Allow: /
+Disallow: /admin/
+Disallow: /api/
+Disallow: /dashboard
+Disallow: /login
+Disallow: /register
+
+User-agent: Bingbot
+Allow: /
+Disallow: /admin/
+Disallow: /api/
+Disallow: /dashboard
+Disallow: /login
+Disallow: /register
+
 User-agent: GPTBot
 Allow: /
 Disallow: /admin/

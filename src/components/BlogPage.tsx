@@ -692,6 +692,10 @@ export const BlogPage: React.FC = () => {
         description="Latest insights, study tips, exam strategies, and educational updates for CBSE, ICSE, and ISC students."
         keywords="EduJunction blog, board exam tips, study strategies, Class 10 preparation"
         canonicalUrl="https://edujunction.co.in/blog"
+        breadcrumbs={[
+          { name: 'Home', url: 'https://edujunction.co.in/' },
+          { name: 'Blog', url: 'https://edujunction.co.in/blog' },
+        ]}
       />
       {/* ── Header */}
       <PublicHeader />

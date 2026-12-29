@@ -352,6 +352,14 @@ export const LandingPage: React.FC<LandingPageProps> = ({
       q: "Is learning only about tests?",
       a: "No. The platform combines assessment, personalized learning, practice, rewards, simple educational games and short fun moments to keep children engaged.",
     },
+    {
+      q: "What is the difference between a sample paper and an online mock test?",
+      a: "A sample paper is typically a static question set for self-practice, whereas an online mock test simulates exam timing, tracks per-question speed, evaluates answers automatically, and generates topic-level diagnostic feedback.",
+    },
+    {
+      q: "Which boards and pricing options are available on EduJunction?",
+      a: "EduJunction supports CBSE, ICSE, and ISC students with free quick diagnostic tests and free starter mock tests, alongside full-length 2027 model question papers available at ₹300 per paper.",
+    },
   ];
 
   const roleContent = {
@@ -536,10 +544,44 @@ export const LandingPage: React.FC<LandingPageProps> = ({
       `}</style>
       {/* FIXED NAVBAR (Only the header stays fixed if needed) */}
       <SEO
-        title="EduJunction – Free CBSE & ICSE Mock Tests, Class 9–12"
-        description="Practise chapter-wise CBSE, ICSE and ISC mock tests online for Class 9–12. Instant results, detailed solutions and progress reports. Start free."
-        keywords="CBSE ICSE ISC mock tests online, free online mock tests for students, CBSE online mock test 2027, ICSE class 10 mock test with solutions, ISC class 12 practice test online, board exam preparation platform India, AI powered student diagnostic test, CBSE model question papers with answers"
-        canonicalUrl="https://edujunction.co.in/"
+        title={
+          location.pathname === '/free-mock-papers-2027'
+            ? 'Free CBSE, ICSE & ISC Mock Papers 2027 | Online Practice - EduJunction'
+            : location.pathname === '/model-papers-2027'
+              ? '2027 Board Model Question Papers (150-Min Full Exam) - EduJunction'
+              : location.pathname === '/for-everyone'
+                ? 'EduJunction for Students, Parents & Schools | Adaptive Exam Prep'
+                : 'EduJunction – Free CBSE & ICSE Mock Tests, Class 9–12'
+        }
+        description={
+          location.pathname === '/free-mock-papers-2027'
+            ? 'Attempt free 10-mark diagnostic mock tests & 2027 sample papers for CBSE, ICSE, and ISC Classes 5–10. Instant AI evaluation and weak-topic insights.'
+            : location.pathname === '/model-papers-2027'
+              ? 'Simulate real 2027 CBSE, ICSE & ISC Class 9 & 10 board exams with full-length 150-minute model question papers, marking schemes, and AI grading.'
+              : location.pathname === '/for-everyone'
+                ? 'Discover how EduJunction empowers students with gamified practice, parents with real-time PDF reports, and teachers with diagnostic analytics.'
+                : 'Practise chapter-wise CBSE, ICSE and ISC mock tests online for Class 9–12. Instant results, detailed solutions and progress reports. Start free.'
+        }
+        keywords="EduJunction, Edu Junction, CBSE ICSE ISC mock tests online, free online mock tests for students, CBSE online mock test 2027, ICSE class 10 mock test with solutions, ISC class 12 practice test online, board exam preparation platform India, AI powered student diagnostic test, CBSE model question papers with answers"
+        canonicalUrl={
+          location.pathname === '/free-mock-papers-2027' ||
+          location.pathname === '/model-papers-2027' ||
+          location.pathname === '/for-everyone'
+            ? `https://edujunction.co.in${location.pathname}`
+            : 'https://edujunction.co.in/'
+        }
+        jsonLd={{
+          '@context': 'https://schema.org',
+          '@type': 'FAQPage',
+          mainEntity: faqs.map((f) => ({
+            '@type': 'Question',
+            name: f.q,
+            acceptedAnswer: {
+              '@type': 'Answer',
+              text: f.a,
+            },
+          })),
+        }}
       />
       <div className="fixed top-0 left-0 right-0 z-50 shadow-sm bg-white">
         <PublicHeader onOpenAuth={openAuth} />
